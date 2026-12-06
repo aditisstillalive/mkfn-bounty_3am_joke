@@ -24,6 +24,10 @@ if (chars < 1 || chars > TARGET_CHARS || chars > MAX_CHARS) {
 }
 if (/[\r\n]/.test(joke) || joke.trim() === "") throw new Error("joke must be one non-blank line");
 if (!/3\s?am/i.test(joke) || !/bount/i.test(joke)) throw new Error("joke must stay on bounties at 3am");
+// Pass 2: the brief calls a second sentence "two entries wearing one coat", so
+// the joke must be exactly one sentence ending at its punchline.
+const sentenceEnds = (joke.match(/[.!?](\s|$)/g) ?? []).length;
+if (sentenceEnds > 1) throw new Error(`joke has ${sentenceEnds} sentences; the brief wants one`);
 
 const outDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
